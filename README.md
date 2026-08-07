@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Consultorio Odontológico Dr. Jaime Ortiz — sitio web
 
-## Getting Started
+Landing page en Next.js + TypeScript + Tailwind CSS. Sin backend ni base de datos: el formulario de citas arma un mensaje y lo envía por WhatsApp.
 
-First, run the development server:
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Qué editar para personalizar el sitio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Todo el contenido que cambia vive fuera de los componentes, en estos archivos:
 
-## Learn More
+- `src/config/siteConfig.ts` — nombre, WhatsApp, teléfono, dirección, horarios, redes sociales, y el perfil del doctor (especialidad, formación, certificaciones). Mientras estos últimos campos queden vacíos, la sección "Nosotros" muestra un aviso de "información pendiente" en vez de inventar datos.
+- `src/data/services.ts` — lista de servicios (tarjetas de la sección Servicios y opciones del formulario).
+- `src/data/testimonials.ts` — testimonios. Los que están ahora son **placeholders de ejemplo**: reemplazarlos por comentarios reales de pacientes antes de publicitar el sitio (buscar `esPlaceholder: true`).
+- `src/data/faq.ts` — preguntas frecuentes.
 
-To learn more about Next.js, take a look at the following resources:
+No hace falta tocar ningún componente para actualizar estos datos.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Desplegar gratis en Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Crear un repositorio en GitHub y subir este proyecto (o pedirme que lo haga).
+2. Entrar a [vercel.com](https://vercel.com), crear una cuenta gratuita con GitHub.
+3. "Add New Project" → elegir el repositorio → Vercel detecta Next.js automáticamente → "Deploy".
+4. Cada vez que se suba un cambio a la rama principal, Vercel vuelve a desplegar solo. La URL gratuita queda como `tu-proyecto.vercel.app` (se puede conectar un dominio propio después).
+5. Actualizar `siteConfig.url` en `src/config/siteConfig.ts` con la URL final para que el SEO (metadata, sitemap) apunte correctamente.
 
-## Deploy on Vercel
+## Estructura
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/            → páginas, layout, metadata, sitemap.xml, robots.txt
+  components/     → un componente por sección de la landing
+  data/           → services.ts, testimonials.ts, faq.ts
+  config/         → siteConfig.ts (única fuente de verdad para datos de contacto)
+  lib/            → construcción de links de WhatsApp + store de "servicio seleccionado"
+```
