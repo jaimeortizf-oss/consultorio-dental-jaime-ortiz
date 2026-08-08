@@ -3,8 +3,9 @@ import { LogoIcon } from "@/components/icons";
 
 export function AboutDoctor() {
   const { doctorProfile } = siteConfig;
-  const hasBackground =
-    doctorProfile.education.length > 0 || doctorProfile.certifications.length > 0;
+  const hasEducation = doctorProfile.education.length > 0;
+  const hasCertifications = doctorProfile.certifications.length > 0;
+  const hasBackground = hasEducation || hasCertifications;
 
   return (
     <section id="nosotros" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
@@ -35,28 +36,7 @@ export function AboutDoctor() {
             {doctorProfile.specialty ? ` · ${doctorProfile.specialty}` : ""}
           </p>
 
-          <p className="mt-5 text-base leading-relaxed text-foreground/70">
-            Nuestro objetivo es brindar una atención odontológica cercana, profesional y
-            personalizada, buscando que cada paciente comprenda su tratamiento y se sienta cómodo
-            durante todo el proceso.
-          </p>
-
-          <div className="mt-6 rounded-2xl border border-dashed border-border bg-card/60 p-5">
-            <h3 className="font-heading text-sm font-semibold text-foreground">
-              Formación y certificaciones
-            </h3>
-            {hasBackground ? (
-              <ul className="mt-3 space-y-1.5 text-sm text-foreground/70">
-                {[...doctorProfile.education, ...doctorProfile.certifications].map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm text-foreground/55 italic">
-                Esta información se agregará próximamente.
-              </p>
-            )}
-          </div>
+          <p className="mt-5 text-base leading-relaxed text-foreground/70">{doctorProfile.bio}</p>
 
           <a
             href="#agendar"
@@ -66,6 +46,48 @@ export function AboutDoctor() {
           </a>
         </div>
       </div>
+
+      {hasBackground ? (
+        <div className="mt-16 grid gap-6 rounded-3xl border border-border bg-card/60 p-6 sm:p-8 md:grid-cols-2">
+          {hasEducation && (
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Formación académica
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {doctorProfile.education.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground/70">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {hasCertifications && (
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-foreground">
+                Diplomados y cursos de actualización
+              </h3>
+              <ul className="mt-4 space-y-3">
+                {doctorProfile.certifications.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-foreground/70">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="mt-16 rounded-2xl border border-dashed border-border bg-card/60 p-5 text-center">
+          <p className="text-sm text-foreground/55 italic">
+            Formación y certificaciones: esta información se agregará próximamente.
+          </p>
+        </div>
+      )}
     </section>
   );
 }
