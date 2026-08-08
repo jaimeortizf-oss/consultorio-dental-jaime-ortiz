@@ -1,10 +1,7 @@
 import { testimonials } from "@/data/testimonials";
-import { siteConfig } from "@/config/siteConfig";
-import { StarIcon } from "@/components/icons";
+import { StarIcon, ServiceIconGlyph, ToothIcon } from "@/components/icons";
 
 export function Testimonials() {
-  const hasPlaceholders = testimonials.some((t) => t.esPlaceholder);
-
   return (
     <section id="testimonios" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
       <div className="mx-auto max-w-xl text-center">
@@ -16,14 +13,7 @@ export function Testimonials() {
         </h2>
       </div>
 
-      {hasPlaceholders && (
-        <p className="mx-auto mt-6 max-w-xl rounded-xl border border-dashed border-border bg-card/60 px-4 py-3 text-center text-sm text-foreground/55 italic">
-          Los testimonios se agregarán próximamente con comentarios reales de pacientes de{" "}
-          {siteConfig.doctor}.
-        </p>
-      )}
-
-      <div className="mt-10 grid gap-6 sm:grid-cols-3">
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {testimonials.map((t, i) => (
           <div
             key={i}
@@ -40,15 +30,14 @@ export function Testimonials() {
               &ldquo;{t.comentario}&rdquo;
             </p>
             <div className="mt-5 flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-brand">
-                {t.iniciales}
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-foreground">{t.nombre}</p>
-                {t.tratamiento && (
-                  <p className="text-xs text-foreground/50">{t.tratamiento}</p>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                {t.icono ? (
+                  <ServiceIconGlyph icon={t.icono} className="h-4.5 w-4.5" />
+                ) : (
+                  <ToothIcon className="h-4.5 w-4.5" />
                 )}
-              </div>
+              </span>
+              <p className="text-sm font-semibold text-foreground">{t.atribucion}</p>
             </div>
           </div>
         ))}
