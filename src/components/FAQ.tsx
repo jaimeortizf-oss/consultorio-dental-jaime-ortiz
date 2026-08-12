@@ -1,26 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { faq } from "@/data/faq";
+import { faq as defaultFaq, type FaqItem } from "@/data/faq";
 import { ChevronDownIcon } from "@/components/icons";
 
-export function FAQ() {
+interface FAQProps {
+  items?: FaqItem[];
+  title?: string;
+  eyebrow?: string;
+}
+
+export function FAQ({
+  items = defaultFaq,
+  title = "Preguntas frecuentes",
+  eyebrow = "Preguntas frecuentes",
+}: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-card">
+    <section id="faq" className="bg-card">
       <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-28">
         <div className="text-center">
           <span className="text-xs font-semibold tracking-wide text-accent uppercase">
-            Preguntas frecuentes
+            {eyebrow}
           </span>
           <h2 className="mt-2 font-heading text-3xl font-semibold text-foreground sm:text-4xl">
-            Preguntas frecuentes
+            {title}
           </h2>
         </div>
 
         <div className="mt-10 divide-y divide-border rounded-3xl border border-border bg-white">
-          {faq.map((item, index) => {
+          {items.map((item, index) => {
             const open = openIndex === index;
             return (
               <div key={item.pregunta}>

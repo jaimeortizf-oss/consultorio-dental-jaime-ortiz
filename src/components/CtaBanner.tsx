@@ -1,5 +1,6 @@
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { WhatsAppIcon } from "@/components/icons";
+import { WhatsAppCtaButton } from "@/components/WhatsAppCtaButton";
+
+const MESSAGE = "Hola, quisiera agendar una valoración odontológica.";
 
 export function CtaBanner() {
   return (
@@ -14,15 +15,12 @@ export function CtaBanner() {
           </p>
         </div>
 
-        <a
-          href={buildWhatsAppUrl("Hola, quisiera agendar una valoración odontológica.")}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WhatsAppCtaButton
+          message={MESSAGE}
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-whatsapp px-7 py-3.5 text-base font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-dark"
         >
-          <WhatsAppIcon className="h-5 w-5" />
           Agendar por WhatsApp
-        </a>
+        </WhatsAppCtaButton>
       </div>
     </section>
   );

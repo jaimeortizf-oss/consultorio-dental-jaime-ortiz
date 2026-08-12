@@ -14,6 +14,8 @@ export interface Service {
   mensajeWhatsApp: string;
 }
 
+// Orden = prioridad comercial: los primeros 4 tienen landing page y precio propios
+// (ver src/data/campaignServices.ts). No reordenar sin avisar, afecta las campañas de Ads.
 export const services: Service[] = [
   {
     id: "limpieza-dental",
@@ -32,12 +34,12 @@ export const services: Service[] = [
     mensajeWhatsApp: "Quisiera información sobre restauraciones estéticas con resina.",
   },
   {
-    id: "ortodoncia",
-    nombre: "Ortodoncia",
+    id: "aclaramiento-dental",
+    nombre: "Aclaramiento dental",
     descripcion:
-      "Corrección de la posición dental para mejorar la mordida, la función y la estética de tu sonrisa.",
-    icono: "braces",
-    mensajeWhatsApp: "Quisiera información sobre tratamientos de ortodoncia.",
+      "Tratamiento para aclarar el tono natural de tus dientes de forma segura y controlada.",
+    icono: "whitening",
+    mensajeWhatsApp: "Quisiera información sobre el aclaramiento dental.",
   },
   {
     id: "protesis-removibles",
@@ -48,12 +50,12 @@ export const services: Service[] = [
     mensajeWhatsApp: "Quisiera información sobre prótesis dentales removibles.",
   },
   {
-    id: "aclaramiento-dental",
-    nombre: "Aclaramiento dental",
+    id: "ortodoncia",
+    nombre: "Ortodoncia",
     descripcion:
-      "Tratamiento para aclarar el tono natural de tus dientes de forma segura y controlada.",
-    icono: "whitening",
-    mensajeWhatsApp: "Quisiera información sobre el aclaramiento dental.",
+      "Corrección de la posición dental para mejorar la mordida, la función y la estética de tu sonrisa.",
+    icono: "braces",
+    mensajeWhatsApp: "Quisiera información sobre tratamientos de ortodoncia.",
   },
   {
     id: "evaluacion-diagnostico",

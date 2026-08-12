@@ -5,6 +5,7 @@ import { services } from "@/data/services";
 import { siteConfig } from "@/config/siteConfig";
 import { useSelectedServiceId } from "@/lib/appointmentStore";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/icons";
 
 const OTRO_ID = "otro";
@@ -70,6 +71,9 @@ export function AppointmentForm() {
     }
 
     lines.push("", "¿Me pueden ayudar con los horarios disponibles?");
+
+    trackEvent("click_agendar");
+    trackEvent("click_whatsapp");
 
     window.open(buildWhatsAppUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
   }
