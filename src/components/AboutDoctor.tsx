@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/siteConfig";
-import { LogoIcon } from "@/components/icons";
+import doctorPhoto from "../../public/images/dr-jaime-ortiz.jpg";
 
 export function AboutDoctor() {
   const { doctorProfile } = siteConfig;
@@ -11,14 +12,15 @@ export function AboutDoctor() {
     <section id="nosotros" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
       <div className="grid items-center gap-12 md:grid-cols-2">
         <div className="relative mx-auto w-full max-w-sm">
-          <div className="aspect-4/5 w-full rounded-3xl bg-gradient-to-br from-brand to-brand-dark shadow-lg shadow-brand/15">
-            <div className="flex h-full w-full flex-col items-center justify-center gap-4 text-white/90">
-              <LogoIcon className="h-16 w-16" strokeWidth={1.1} />
-              <span className="font-heading text-3xl font-semibold">JO</span>
-              <span className="px-8 text-center text-xs text-white/70">
-                Espacio reservado para fotografía profesional del Dr. Jaime Ortiz
-              </span>
-            </div>
+          <div className="aspect-4/5 w-full overflow-hidden rounded-3xl shadow-lg shadow-brand/15">
+            <Image
+              src={doctorPhoto}
+              alt={`${siteConfig.doctor}, ${doctorProfile.title.toLowerCase()}, en su consultorio`}
+              className="h-full w-full object-cover"
+              placeholder="blur"
+              sizes="(min-width: 768px) 24rem, 100vw"
+              priority
+            />
           </div>
           <div className="absolute -bottom-5 -left-5 hidden h-24 w-24 rounded-2xl border border-accent-light bg-white sm:block" />
         </div>
